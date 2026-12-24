@@ -31,3 +31,15 @@ def test_cleaning_contract():
     assert len(clean) == 2                       # duplicate OrderID removed
     assert "customer_id" in clean.columns
     assert "customer_name" not in clean.columns
+
+
+def test_rfm_values():
+    import pandas as pd
+    import segmentation as sg
+    o = pd.DataFrame({"customer_id": ["A", "A", "B"],
+                      "order_id": ["1", "2", "3"],
+                      "order_date": pd.to_datetime(["2023-01-01", "2023-01-11", "2023-01-05"]),
+                      "total_amount": [100.0, 50.0, 30.0]})
+    r = sg.compute_rfm(o)                      # reference date = 2023-01-12
+    assert r.loc["A", "recency"] == 1 and r.loc["A", "frequency"] == 2
+    assert r.loc["A", "monetary"] == 150.0 and r.loc["B", "recency"] == 7

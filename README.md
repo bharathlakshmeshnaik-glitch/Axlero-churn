@@ -25,4 +25,4 @@ cp .env.example .env                                  # then edit DB_PASSWORD
 The brief's 60-day rule is not valid for this data. See `DATASET_MAPPING.md`.
 
 ## Status
-Done so far: architecture, cleaning, EDA. Remaining: segmentation, churn model, dashboard data, final reports.
+Done so far: architecture, cleaning, EDA, RFM segmentation. Remaining: churn model, dashboard data, final reports.
